@@ -1,0 +1,101 @@
+/* MACAU DRIVE — unslop theme layer
+   Direction: night Macau, quiet chrome, one casino-gold accent.
+   Drop-in CSS variables + generic HUD classes. Map existing panel
+   class names onto these variables to adopt without layout rewrites. */
+
+:root {
+  /* ink neutral ramp, tinted warm toward Macau night streets */
+  --md-bg: #101014;
+  --md-surface: rgba(23, 23, 29, 0.92);
+  --md-surface-raised: rgba(31, 31, 39, 0.94);
+  --md-border: rgba(242, 240, 234, 0.08);
+  --md-text: #f2f0ea;
+  --md-text-secondary: #b8b4a8;
+  --md-text-muted: #7d7a70;
+  /* the one accent: casino gold, primary action + spirit-stone figure only */
+  --md-accent: #c9a24b;
+  --md-on-accent: #171408;
+  --md-danger: #c65b4e;
+  --md-success: #7ba05b;
+  /* spacing on a 4px grid */
+  --md-space-1: 4px;  --md-space-2: 8px;  --md-space-3: 12px;
+  --md-space-4: 16px; --md-space-5: 20px; --md-space-6: 24px;
+  /* nested radii: panel 16 / card 12 / control 10 */
+  --md-radius-panel: 16px;
+  --md-radius-card: 12px;
+  --md-radius-control: 10px;
+  --md-font: -apple-system, "PingFang TC", "PingFang SC", "Microsoft JhengHei",
+             "Microsoft YaHei", sans-serif;
+}
+
+.md-panel {
+  background: var(--md-surface);
+  border: 1px solid var(--md-border);
+  border-radius: var(--md-radius-panel);
+  padding: var(--md-space-4);
+  color: var(--md-text);
+  font-family: var(--md-font);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.md-card {
+  background: var(--md-surface-raised);
+  border: 1px solid var(--md-border);
+  border-radius: var(--md-radius-card);
+  padding: var(--md-space-3);
+}
+
+.md-btn {
+  min-height: 40px;
+  padding: 0 var(--md-space-4);
+  border-radius: var(--md-radius-control);
+  border: 1px solid var(--md-border);
+  background: var(--md-surface-raised);
+  color: var(--md-text);
+  font: 500 14px/1 var(--md-font);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.md-btn:active { transform: scale(0.98); }
+.md-btn--primary {
+  background: var(--md-accent);
+  border-color: transparent;
+  color: var(--md-on-accent);
+}
+
+.md-hud-label {
+  font: 400 12px/1.4 var(--md-font);
+  color: var(--md-text-muted);
+}
+.md-hud-value {
+  font: 600 16px/1.2 var(--md-font);
+  color: var(--md-text);
+  font-variant-numeric: tabular-nums;
+}
+.md-hud-value--accent { color: var(--md-accent); }
+
+/* signature: Portuguese calçada wave divider, Macau only */
+.md-divider {
+  height: 6px;
+  border: none;
+  background:
+    radial-gradient(circle at 6px -2px, transparent 7px, var(--md-border) 7.5px, transparent 8px)
+    0 0 / 12px 6px repeat-x;
+  opacity: 0.7;
+}
+
+/* status bars: flat fills, no gradient, no glow */
+.md-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(242, 240, 234, 0.1);
+  overflow: hidden;
+}
+.md-bar > i {
+  display: block;
+  height: 100%;
+  background: var(--md-success);
+  transition: width 200ms ease;
+}
+.md-bar--hp > i { background: var(--md-danger); }
+.md-bar--qi > i { background: var(--md-accent); }
